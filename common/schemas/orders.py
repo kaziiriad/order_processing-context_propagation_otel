@@ -1,5 +1,4 @@
-from pydantic import BaseModel
-from typing import Optional, Field
+from pydantic import BaseModel, Field
 from pydantic.networks import EmailStr
 from enum import StrEnum
 from datetime import datetime
@@ -24,9 +23,17 @@ class OrderItem(BaseModel):
     quantity: int = Field(..., description="Product Quantity")
     price: float = Field(..., description="Product Price")
 
+class ShippingAddress(BaseModel):
+    
+    street: str = Field(..., description="Street")
+    city: str = Field(..., description="City")
+    state: str = Field(..., description="State")
+    zip_code: str = Field(..., description="Zip Code")
+    country: str = Field(..., description="Country")
 
 class Order(BaseModel):
     
+    order_id: str = Field(default_factory=lambda: str(uuid.uuid4()), description="Order ID")
     customer_id: str = Field(..., description="Customer ID")
     customer_email: EmailStr = Field(..., description="Customer Email")
     order_items: list[OrderItem] = Field(..., description="Order Items")
@@ -39,13 +46,4 @@ class Order(BaseModel):
     processed_at: datetime = Field(None, description="Order Processed At")
     shipped_at: datetime = Field(None, description="Order Shipped At")
     delivered_at: datetime = Field(None, description="Order Delivered At")
-
-
-class ShippingAddress(BaseModel):
-    
-    street: str = Field(..., description="Street")
-    city: str = Field(..., description="City")
-    state: str = Field(..., description="State")
-    zip_code: str = Field(..., description="Zip Code")
-    country: str = Field(..., description="Country")
 

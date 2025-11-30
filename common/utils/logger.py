@@ -1,15 +1,21 @@
 import logging
 import sys
 
-from core.config import settings
-from core.tracing import create_resource
+from common.core.config import settings
+from common.core.tracing import create_resource
 from opentelemetry._logs import set_logger_provider
 from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
 from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
 from opentelemetry.exporter.otlp.proto.grpc._log_exporter import OTLPLogExporter
 
+_logger_initialized = False  
+
 def setup_logger():
 
+    global _logger_initialized
+    if _logger_initialized:
+        return
+    _logger_initialized = True
     resource = create_resource()
     logger_provider = LoggerProvider(resource=resource)
     

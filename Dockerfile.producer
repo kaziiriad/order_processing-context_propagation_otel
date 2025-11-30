@@ -18,19 +18,18 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Install uv
-RUN pip install uv
-
+RUN pip install --no-cache-dir uv
 # Copy uv files
-COPY ../pyproject.toml ../uv.lock /app/
+COPY pyproject.toml uv.lock ./
 
 # Install Python dependencies
 RUN uv sync --frozen
 
 # Copy application code
-COPY . /app/
-COPY .env /app/.env
-
+COPY order-producer /app/
+COPY common /app/common/
 ENV PATH=/app/.venv/bin/:$PATH
+ENV PYTHONPATH=/app
 # Create non-root user
 RUN adduser --disabled-password --gecos '' appuser \
     && chown -R appuser:appuser /app

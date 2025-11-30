@@ -1,10 +1,14 @@
 from pymongo import MongoClient
-from core.config import settings
-from utils.logger import setup_logger
+from common.core.config import settings
+import logging
 
-logger = setup_logger()
+# Instrument MongoDB BEFORE creating the client
+from opentelemetry.instrumentation.pymongo import PymongoInstrumentor
+PymongoInstrumentor().instrument()
 
+logger = logging.getLogger(__name__)
 
+# Now create client - will be automatically instrumented
 mongo_client = MongoClient(settings.MONGO_URI)
 
 try:

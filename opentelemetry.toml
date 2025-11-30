@@ -1,0 +1,30 @@
+# OpenTelemetry configuration for NGINX
+# Reference: https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/nginx
+
+[exporter]
+# OTLP exporter configuration
+type = "otlp"
+# Use environment variable for endpoint
+endpoint = "otel-collector:4317"
+# Use HTTP/2 (gRPC)
+use_ssl = false
+
+[service]
+# Service name - will show up as "nginx" in traces
+name = "nginx"
+
+[sampler]
+# Sample all traces (100%)
+type = "AlwaysOn"
+
+[processor]
+# Batch processor for efficiency
+type = "batch"
+
+[resource]
+# Additional resource attributes
+attributes = [
+    { key = "service.name", value = "nginx" },
+    { key = "service.version", value = "1.25" },
+    { key = "deployment.environment", value = "production" }
+]

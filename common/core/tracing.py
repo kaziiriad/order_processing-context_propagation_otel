@@ -13,7 +13,7 @@ from opentelemetry.propagators.b3 import B3MultiFormat
 from opentelemetry.propagators.composite import CompositePropagator
 from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator
 
-from core.config import settings
+from common.core.config import settings
 
 
 def create_resource() -> Resource:
@@ -42,9 +42,10 @@ def setup_tracing(app):
     ]))
 
     # instrumentations libraries
-    PymongoInstrumentor.instrument()
-    PikaInstrumentor.instrument()
-    RequestsInstrumentor.instrument()
+    # Note: PymongoInstrumentor is called in common/db/connection.py before client creation
+    # PymongoInstrumentor().instrument()  # Already instrumented in connection.py
+    PikaInstrumentor().instrument()
+    RequestsInstrumentor().instrument()
 
     FastAPIInstrumentor.instrument_app(app)
     
